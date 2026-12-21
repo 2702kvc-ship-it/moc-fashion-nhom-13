@@ -1,0 +1,26 @@
+{
+	admin off
+}
+
+http://{$MOC_DOMAIN}:{$MOC_PROXY_PORT:80} {
+	bind {$MOC_PROXY_BIND:0.0.0.0}
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+
+	handle_path /static/* {
+		root * "{$MOC_PROXY_STATIC:/srv/static}"
+		file_server
+	}
+
+	handle_path /media/* {
+		root * "{$MOC_PROXY_MEDIA:/srv/media}"
+		file_server
+	}
+
+	handle {
+		reverse_proxy {$MOC_PROXY_UPSTREAM:web:8000} {
+			header_up X-Forwarded-Proto https
+			header_up X-Moc-Client-IP {http.request.header.CF-Connecting-IP}
+		}
+	}
+}

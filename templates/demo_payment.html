@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6f442d">
+  <title>Thanh toán mô phỏng · Mộc Fashion</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}?v=4">
+</head>
+<body class="live-shop">
+  <main class="container shop-page payment-page-live">
+    <a class="brand" href="/">mộc<span>FASHION STUDIO</span></a>
+    <header class="page-heading">
+      <span class="eyebrow">CỔNG THANH TOÁN MÔ PHỎNG</span>
+      <h1>{% if payment.nha_cung_cap == 'DEMO_QR' %}QR ngân hàng mô phỏng{% elif payment.nha_cung_cap == 'DEMO_CARD' %}Thẻ mô phỏng{% else %}Thanh toán mô phỏng{% endif %}</h1>
+      <p>Đơn <strong>{{ payment.don_hang.ma_don_hang }}</strong> · <strong class="payment-inline-amount">{{ payment.so_tien }} ₫</strong></p>
+    </header>
+    <section class="panel payment-demo-panel">
+      <p>Chọn kết quả thử để cập nhật trạng thái đơn hàng.</p>
+      <form id="demo-form" class="actions">
+        {% csrf_token %}
+        <button type="submit" class="btn primary" value="THANH_CONG">Thành công</button>
+        <button type="submit" class="btn secondary" value="THAT_BAI">Thất bại</button>
+        <button type="submit" class="btn secondary" value="DANG_DOI_SOAT">Chờ thanh toán</button>
+      </form>
+      <div id="result" class="notice" role="status"></div>
+      <div class="actions">
+        <a class="btn secondary" href="/payment/{{ payment.don_hang_id }}/">Về trang thanh toán</a>
+        <a class="text-link" href="/account/orders/{{ payment.don_hang_id }}/">Xem đơn mua →</a>
+      </div>
+    </section>
+  </main>
+  {{ payment.trang_thai|json_script:"payment-state" }}
+  <script>
+    const states = {
+      KHOI_TAO: "Khởi tạo",
+      CHO_KET_QUA: "Chờ kết quả",
+      DANG_DOI_SOAT: "Chờ thanh toán",
+      THANH_CONG: "Đã thanh toán",
+      THAT_BAI: "Thanh toán thất bại",
+      HET_HAN: "Giao dịch hết hạn"
+    };
+    const form = document.querySelector("#demo-form");
+    const result = document.querySelector("#result");
+    const controls = [...form.querySelectorAll("button")];
+    function showState(state) {
+      result.textContent = states[state] || "Chưa có kết quả";
+      controls.forEach(button => { button.disabled = ["THANH_CONG", "THAT_BAI", "HET_HAN"].includes(state); });
+    }
+    showState(JSON.parse(document.querySelector("#payment-state").textContent));
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      controls.forEach(button => { button.disabled = true; });
+      result.textContent = "Đang ghi nhận kết quả…";
+      try {
+        const response = await fetch(location.pathname, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": form.elements.csrfmiddlewaretoken.value
+          },
+          body: JSON.stringify({ ket_qua: event.submitter.value })
+        });
+        const payload = await response.json();
+        if (response.ok) showState(payload.data.trang_thai);
+        else throw new Error(payload.error?.message || "Chưa ghi nhận được kết quả.");
+      } catch (error) {
+        result.textContent = error.message;
+        controls.forEach(button => { button.disabled = false; });
+      }
+    });
+  </script>
+</body>
+</html>

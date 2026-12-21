@@ -1,0 +1,11 @@
+services:
+  proxy:
+    ports: !override
+      - "127.0.0.1:${MOC_TUNNEL_PORT:-8080}:80"
+    volumes:
+      - ./deploy/Caddyfile.tunnel:/etc/caddy/Caddyfile:ro
+
+  web:
+    environment:
+      MOC_PAYMENT_QUERY_ONLY: "1"
+      MOC_DEMO_PAYMENT_PROVIDERS: "DEMO_QR,DEMO_CARD"

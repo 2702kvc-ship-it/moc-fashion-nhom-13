@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6f442d">
+  <meta name="description" content="Khám phá thời trang Mộc Fashion — thiết kế tối giản, gam màu ấm áp, mua sắm dễ dàng mỗi ngày.">
+  <title>Mộc Fashion — Thời trang tối giản &amp; tự nhiên</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/shop.css' %}?v=5">
+  <link rel="stylesheet" href="{% static 'css/chat.css' %}?v=4">
+  <script type="module" src="{% static 'js/shop/site.js' %}?v=10"></script>
+</head>
+<body class="live-shop">
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <div id="app">
+    <main id="main" class="container section shop-boot" aria-busy="true">
+      <div class="shop-boot-card">
+        <p class="brand">mộc<span>FASHION STUDIO</span></p>
+        <p role="status" class="muted-text">Đang chuẩn bị không gian mua sắm cho bạn…</p>
+      </div>
+      <noscript><p>Vui lòng bật JavaScript để sử dụng Mộc Fashion.</p></noscript>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog class="shop-dialog" id="dialog" aria-labelledby="dialog-title">
+    <div class="row-between dialog-header">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="icon-btn" id="dialog-close" aria-label="Đóng">✕</button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

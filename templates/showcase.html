@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6f442d">
+  <meta name="description" content="MỘC Fashion — thời trang tối giản, cảm hứng mỗi ngày.">
+  <title>MỘC — Everyday, naturally.</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+  <script src="{% static 'js/data.js' %}?v=2" defer></script>
+  <script src="{% static 'js/app.js' %}?v=2" defer></script>
+  <script src="{% static 'js/storefront.js' %}?v=2" defer></script>
+  <script src="{% static 'js/management.js' %}?v=2" defer></script>
+  <script src="{% static 'js/interactions.js' %}?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <div id="app"><main class="loading">MỘC <span>Đang chuẩn bị không gian của bạn…</span></main></div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Vui lòng bật JavaScript để trải nghiệm bản mẫu tương tác.</noscript>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Django>=5.2.20,<5.3
+mssql-django>=2.0,<3
+Pillow>=11.3,<13
+qrcode>=8.2,<9
+
