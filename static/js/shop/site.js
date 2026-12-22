@@ -1,7 +1,7 @@
 import { get, post } from "./api.js";
 import { $, action, empty, esc, go, icon, link, listen, mount, photo, ROLE, safeUrl, toast } from "./ui.js";
-import * as store from "./store.js?v=10";
-import { accountPage, authPage } from "./account.js?v=10";
+import * as store from "./store.js?v=12";
+import { accountPage, authPage } from "./account.js?v=12";
 import { accountsAdmin, categoriesAdmin, productsAdmin, promotionsAdmin } from "./manage-admin.js";
 import { inventoryPage, staffOrders, staffTickets } from "./manage-staff.js";
 import { feedbackPage, reportsPage, tasksPage } from "./manage-manager.js?v=5";

@@ -1,4 +1,5 @@
 import { get, patch, post, queryString, remove } from "./api.js";
+import { bindCheckoutLocation, checkoutLocationFields } from "./checkout-location.js?v=2";
 import { isSimulatedPayment, paymentChoices } from "./payment-options.js?v=9";
 import { confirmReviewDeletion, openReviewDialog, reviewFields, submitReview } from "./review-form.js?v=10";
 import {
@@ -657,7 +658,8 @@ export async function checkout(account) {
     choice("Địa chỉ giao hàng", "address", [...addresses.map(a => [a.thong_tin_ca_nhan_id, a.ho_ten + " · " + a.dia_chi]),
       ["new", "Dùng thông tin hồ sơ hoặc nhập địa chỉ mới"]],
     addresses[0]?.thong_tin_ca_nhan_id || "new") +
-    '<fieldset id="new-address" ' + (addresses.length ? "hidden disabled" : "") + ">" + addressFields(profileContact(account)) + "</fieldset>" +
+    '<fieldset id="new-address" ' + (addresses.length ? "hidden disabled" : "") + ">" +
+    addressFields(profileContact(account)) + checkoutLocationFields + "</fieldset>" +
     '<div class="variant-chip-label"><span>Phương thức vận chuyển</span></div>' +
     '<select name="phuong_thuc_van_chuyen" class="sr-only" aria-label="Vận chuyển"><option value="TIEU_CHUAN" selected>Tiêu chuẩn</option><option value="NHANH">Giao nhanh</option></select>' +
     '<div class="choice-grid">' +
@@ -684,6 +686,7 @@ export async function checkout(account) {
     link("← Quay lại giỏ hàng", "/cart/", "text-link") + "</aside></form></div>", () => {
     const form = $("#checkout-form");
     const place = $("#place-order");
+    const formatDeliveryAddress = bindCheckoutLocation(form);
     let quote = null;
     let quoteInputs = "";
     const invalidate = () => {
@@ -760,9 +763,11 @@ export async function checkout(account) {
         throw new Error("Hãy chọn cổng thanh toán.");
       }
       const address = value(data, "address");
+      const delivery = address === "new" ? addressPayload(data) : null;
+      if (delivery) delivery.dia_chi = formatDeliveryAddress(delivery.dia_chi);
       const orderData = {
         ...options, xac_nhan_gia: quote.xac_nhan_gia, ghi_chu: value(data, "ghi_chu") || null,
-        ...(address === "new" ? { giao_nhan: addressPayload(data) } : { thong_tin_ca_nhan_id: Number(address) }),
+        ...(delivery ? { giao_nhan: delivery } : { thong_tin_ca_nhan_id: Number(address) }),
       };
       let order;
       try {

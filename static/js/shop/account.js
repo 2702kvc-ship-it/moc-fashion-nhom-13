@@ -4,7 +4,7 @@ import {
   icon, imageInput, label, link, listen, mount, options, ORDER_STATES, pager, params, photo, primary, refresh, table,
   time, toast, value,
 } from "./ui.js";
-import { addressFields, addressPayload, profileContact } from "./store.js?v=10";
+import { addressFields, addressPayload, profileContact } from "./store.js?v=12";
 import { customerOrder } from "./orders.js?v=10";
 import { customerTickets } from "./support.js";
 
